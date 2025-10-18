@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finserve - IIM Sirmaur Finance Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glow-color: hsl(210, 100%, 50%);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050816; /* Dark background for contrast */
+            color: #eef2f5;
+        }
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, margin-top 0.5s ease-in-out;
+        }
+        .content-link:hover .expandable-content {
+            max-height: 40rem; /* ~640px */
+            margin-top: 1rem;
+        }
+
+        /* --- Animation Styles --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animated-item {
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .animated-item.is-visible {
+            animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .content-link {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 15, 38, 0.5);
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: transform 0.3s ease-out, background 0.3s ease;
+        }
+        .content-link:hover {
+            transform: translateY(-8px);
+            background: rgba(10, 15, 38, 0.8);
+        }
+        
+        .content-link::before,
+        .content-link::after {
+            content: "";
+            position: absolute;
+            left: -2px;
+            top: -2px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff, #7a00ff, #ff00c6, #ff7a00, #00ffc6, #00c6ff);
+            background-size: 400%;
+            width: calc(100% + 4px);
+            height: calc(100% + 4px);
+            z-index: -1;
+            animation: steam 20s linear infinite;
+            border-radius: 1.1rem; /* slightly larger than card */
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        .content-link:hover::before,
+        .content-link:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes steam {
+            0% { background-position: 0 0; }
+            50% { background-position: 400% 0; }
+            100% { background-position: 0 0; }
+        }
+
+        /* Ticker styling */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker-scroll 60s linear infinite;
+        }
+        .ticker-item {
+            display: inline-block;
+            padding: 0 2rem;
+            color: #fff;
+        }
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="particles-js"></div>
+    
+    <!-- Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="crypto-ticker">
+            <!-- Crypto data will be injected here -->
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-black/30 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/e0/IIM_Sirmaur_Logo.svg/1200px-IIM_Sirmaur_Logo.svg.png" alt="IIM Sirmaur Logo" class="h-12 w-12 object-contain" onerror="this.onerror=null;this.src='https://placehold.co/100x100/EFEFEF/333333?text=IIM-S';">
+                <div>
+                    <h1 class="text-xl font-extrabold text-white tracking-tight">Finserve</h1>
+                    <p class="text-sm text-gray-400 font-medium">The Finance Club of IIM Sirmaur</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold">
+                <a href="#articles" class="text-gray-300 hover:text-white transition-colors">Articles</a>
+                <a href="#research" class="text-gray-300 hover:text-white transition-colors">Research Papers</a>
+                <a href="#videos" class="text-gray-300 hover:text-white transition-colors">Video Lectures</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 relative z-10">
+        <!-- Hero Section -->
+        <div class="text-center my-16 animated-item is-visible">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+                Curated Financial Intelligence
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-300">
+                Exploring the frontiers of finance, from market analysis to investment strategies.
+            </p>
+            <a href="#content-container" class="mt-8 inline-block bg-blue-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-transform transform hover:scale-105">
+                Explore Resources
+            </a>
+        </div>
+
+        <!-- Container for the sections or status messages -->
+        <div id="content-container" class="space-y-24">
+            <p id="status-message" class="text-center text-gray-400">Loading resources...</p>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900/50 text-white mt-24 relative z-10">
+        <div class="container mx-auto px-4 py-10 text-center">
+            <p class="font-bold text-lg">Finserve | IIM Sirmaur</p>
+            <p class="text-gray-400 mt-2 text-sm">Connecting minds, shaping the future of finance.</p>
+            <p class="text-xs text-gray-500 mt-8">&copy; 2025 Finserve Club, IIM Sirmaur. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Particle JS Background ---
+            particlesJS("particles-js", {
+                "particles": {"number": {"value": 80,"density": {"enable": true,"value_area": 800}},"color": {"value": "#ffffff"},"shape": {"type": "circle","stroke": {"width": 0,"color": "#000000"},"polygon": {"nb_sides": 5},},"opacity": {"value": 0.5,"random": false,"anim": {"enable": false,"speed": 1,"opacity_min": 0.1,"sync": false}},"size": {"value": 3,"random": true,"anim": {"enable": false,"speed": 40,"size_min": 0.1,"sync": false}},"line_linked": {"enable": true,"distance": 150,"color": "#ffffff","opacity": 0.4,"width": 1},"move": {"enable": true,"speed": 2,"direction": "none","random": false,"straight": false,"out_mode": "out","bounce": false,"attract": {"enable": false,"rotateX": 600,"rotateY": 1200}}},
+                "interactivity": {"detect_on": "canvas","events": {"onhover": {"enable": true,"mode": "repulse"},"onclick": {"enable": true,"mode": "push"},"resize": true},"modes": {"grab": {"distance": 400,"line_linked": {"opacity": 1}},"bubble": {"distance": 400,"size": 40,"duration": 2,"opacity": 8,"speed": 3},"repulse": {"distance": 200,"duration": 0.4},"push": {"particles_nb": 4},"remove": {"particles_nb": 2}}},
+                "retina_detect": true
+            });
+
+            // --- Crypto Ticker ---
+            async function fetchCryptoData() {
+                try {
+                    const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,ripple,cardano,solana,dogecoin,polkadot,tether&vs_currencies=usd');
+                    const data = await response.json();
+                    const tickerContainer = document.getElementById('crypto-ticker');
+                    let tickerHTML = '';
+                    for (const coin in data) {
+                        const price = data[coin].usd;
+                        tickerHTML += `<div class="ticker-item">${coin.charAt(0).toUpperCase() + coin.slice(1)}: <span class="text-green-400">$${price.toLocaleString()}</span></div>`;
+                    }
+                    tickerContainer.innerHTML = tickerHTML.repeat(3); // Repeat for smooth scrolling
+                } catch (error) {
+                    console.error('Could not fetch crypto data:', error);
+                    document.querySelector('.ticker-wrap').style.display = 'none';
+                }
+            }
+            fetchCryptoData();
+
+            // --- Main Sheet Loading Logic ---
+            const SHEET_ID = '1aZAlivvn3Yj8hXXZViHpMnEPVW-tDWzM-A45hN9LbZ4';
+            const GID = '0';
+            const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`;
+
+            const contentContainer = document.getElementById('content-container');
+            const statusMessage = document.getElementById('status-message');
+
+            async function loadSheetData() {
+                try {
+                    const response = await fetch(CSV_URL);
+                    if (!response.ok) throw new Error(`Network response was not ok (status: ${response.status}).`);
+                    const csvText = await response.text();
+                    displayDataAsSections(csvText);
+                    setupIntersectionObserver();
+                    lucide.createIcons();
+                } catch (error) {
+                    console.error('Error fetching sheet data:', error);
+                    statusMessage.innerHTML = `<div class="p-4 bg-red-900/50 rounded-lg text-center"><strong class="text-red-400">Failed to load data.</strong><p class="text-red-300 mt-1">Please ensure your Google Sheet is shared publicly.</p><a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" class="text-blue-400 hover:underline mt-2 inline-block">Check sharing settings.</a></div>`;
+                }
+            }
+            
+            /**
+             * A robust function to parse a single row of a CSV string,
+             * correctly handling commas within quoted fields.
+             * @param {string} row - A single row from the CSV file.
+             * @returns {string[]} An array of cell values.
+             */
+            function parseCsvRow(row) {
+                const cells = [];
+                let inQuotes = false;
+                let cell = '';
+                for (let i = 0; i < row.length; i++) {
+                    const char = row[i];
+                    if (inQuotes) {
+                        if (char === '"') {
+                            if (i + 1 < row.length && row[i + 1] === '"') {
+                                // This is an escaped quote, add one " to the cell and skip the next.
+                                cell += '"';
+                                i++;
+                            } else {
+                                // This is the end of the quoted section.
+                                inQuotes = false;
+                            }
+                        } else {
+                            cell += char;
+                        }
+                    } else {
+                        if (char === '"') {
+                            inQuotes = true;
+                        } else if (char === ',') {
+                            cells.push(cell);
+                            cell = '';
+                        } else {
+                            cell += char;
+                        }
+                    }
+                }
+                cells.push(cell);
+                return cells.map(c => c.trim());
+            }
+
+            function displayDataAsSections(csvText) {
+                const rows = csvText.trim().split(/\r?\n/);
+                if (rows.length <= 1) {
+                    statusMessage.textContent = 'The sheet is empty or contains only a header row.'; return;
+                }
+                
+                // Headers are simple, so a simple split is fine.
+                const headers = rows[0].split(',').map(h => h.trim().toLowerCase());
+                
+                const titleIndex = headers.indexOf('title');
+                const typeIndex = headers.indexOf('type');
+                let linkIndex = headers.indexOf('url') > -1 ? headers.indexOf('url') : headers.indexOf('link');
+                const authorIndex = headers.indexOf('author');
+                const descriptionIndex = headers.indexOf('description');
+
+                if (typeIndex === -1 || titleIndex === -1) {
+                    statusMessage.textContent = "Could not find 'Title' and 'Type' columns."; return;
+                }
+
+                function getDisplayInfo(sheetType) {
+                    const normalized = (sheetType || '').toLowerCase().trim();
+                    if (normalized.includes('article')) return { name: 'Articles', id: 'articles', icon: 'newspaper' };
+                    if (normalized.includes('research paper')) return { name: 'Research Papers', id: 'research', icon: 'flask-conical' };
+                    if (normalized.includes('video lecture')) return { name: 'Video Lectures', id: 'videos', icon: 'youtube' };
+                    const capitalized = sheetType ? sheetType.charAt(0).toUpperCase() + sheetType.slice(1) : 'Uncategorized';
+                    return { name: capitalized, id: capitalized.toLowerCase().replace(' ', '-'), icon: 'file-text' };
+                }
+
+                const groupedData = {};
+                rows.slice(1).forEach(row => {
+                    // Use the robust parser for data rows.
+                    const cells = parseCsvRow(row);
+                    
+                    // Only process the row if the 'type' cell is not empty.
+                    if (cells[typeIndex] && cells[typeIndex].trim()) {
+                        const displayInfo = getDisplayInfo(cells[typeIndex]);
+                        if (!groupedData[displayInfo.name]) {
+                            groupedData[displayInfo.name] = { id: displayInfo.id, icon: displayInfo.icon, items: [] };
+                        }
+                        groupedData[displayInfo.name].items.push(cells);
+                    }
+                });
+
+                contentContainer.innerHTML = '';
+
+                const sectionOrder = ['Articles', 'Research Papers', 'Video Lectures'];
+                const allKeys = Object.keys(groupedData);
+                const displayKeys = [...sectionOrder.filter(key => allKeys.includes(key)), ...allKeys.filter(key => !sectionOrder.includes(key)).sort()];
+
+                displayKeys.forEach(type => {
+                    const groupInfo = groupedData[type];
+                    const groupContainer = document.createElement('div');
+                    groupContainer.className = 'group-container';
+                    groupContainer.id = groupInfo.id;
+
+                    const groupTitle = document.createElement('h2');
+                    groupTitle.className = 'animated-item text-4xl font-extrabold text-white mb-8 pb-4 border-b-2 border-white/10';
+                    groupTitle.textContent = type;
+                    groupContainer.appendChild(groupTitle);
+
+                    const itemsContainer = document.createElement('div');
+                    itemsContainer.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8';
+
+                    groupInfo.items.forEach((cells, index) => {
+                        const itemUrl = (linkIndex !== -1 && cells[linkIndex]) ? cells[linkIndex] : '#';
+                        const itemLink = document.createElement('a');
+                        itemLink.href = itemUrl;
+                        if (itemUrl !== '#') { itemLink.target = '_blank'; itemLink.rel = 'noopener noreferrer'; }
+                        itemLink.className = 'content-link group block p-6 rounded-2xl animated-item';
+                        itemLink.style.animationDelay = `${index * 100}ms`;
+
+                        const iconHTML = `<div class="absolute top-4 right-4 text-white/20 group-hover:text-blue-400 transition-colors"><i data-lucide="${groupInfo.icon}"></i></div>`;
+                        itemLink.innerHTML = iconHTML;
+                        
+                        const itemTitleText = cells[titleIndex] || 'Untitled';
+                        const titleElement = document.createElement('h3');
+                        titleElement.className = 'text-xl font-bold text-blue-300 group-hover:text-blue-200 transition-colors pr-8';
+                        titleElement.textContent = itemTitleText;
+                        itemLink.appendChild(titleElement);
+
+                        if (authorIndex !== -1 && cells[authorIndex]) {
+                            const authorElement = document.createElement('p');
+                            authorElement.className = 'text-sm text-gray-400 mt-1 pr-8';
+                            authorElement.textContent = cells[authorIndex];
+                            itemLink.appendChild(authorElement);
+                        }
+                        
+                        const expandableContent = document.createElement('div');
+                        expandableContent.className = 'expandable-content';
+
+                        const descriptionText = (descriptionIndex !== -1 && cells[descriptionIndex]) ? cells[descriptionIndex] : null;
+                        if (descriptionText) {
+                            const descriptionElement = document.createElement('p');
+                            descriptionElement.className = 'text-gray-400 text-sm';
+                            descriptionElement.textContent = descriptionText;
+                            expandableContent.appendChild(descriptionElement);
+                        }
+                        
+                        itemLink.appendChild(expandableContent);
+                        itemsContainer.appendChild(itemLink);
+                    });
+                    
+                    groupContainer.appendChild(itemsContainer);
+                    contentContainer.appendChild(groupContainer);
+                });
+            }
+
+            function setupIntersectionObserver() {
+                const animatedItems = document.querySelectorAll('.animated-item');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                animatedItems.forEach(item => observer.observe(item));
+            }
+
+            loadSheetData();
+        });
+    </script>
+</body>
+</html>
+
